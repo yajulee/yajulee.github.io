@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rising Phoenix / Process / YaJu Lee</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&amp;display=swap">
+<style>* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font: 16px Roboto, Arial, sans-serif;
+  color: #292929;
+}
+/* HEADER */
+
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 100px;
+  margin-top: 10px;
+  padding: 0;
+
+  font-family: "Roboto", Arial, "Helvetica Neue",
+    Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+nav a {
+  padding: 8px;
+
+  font-size: 1.15em;
+  line-height: 1.5;
+  letter-spacing: 1px;
+
+  color: #bbbbbb;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: color 0.2s;
+}
+
+nav a:hover,
+nav a:focus {
+  color: #000;
+}
+
+@media (min-width: 721px) and (max-width: 1024px) {
+  nav {
+    gap: clamp(12px, 5vw, 60px);
+  }
+}
+main { flex: 1; display: grid; align-items: center; overflow: hidden; }
+section {
+  --width: min(68vw, 1100px);
+  --gap: clamp(10px, 1.6vw, 28px);
+  width: var(--width);
+  margin: 22px auto 10px;
+}
+.caption { display: flex; align-items: baseline; gap: 16px; margin-bottom: 14px; }
+h1 { font-size: 21px; font-weight: 500; margin: 0; }
+.caption span { color: #727272; font-size: 14px; }
+.stage { position: relative; aspect-ratio: 16 / 9; touch-action: pan-y pinch-zoom; }
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateX(calc(var(--place) * (100% + var(--gap))));
+  transition: transform .42s ease, opacity .32s;
+  pointer-events: none;
+  user-select: none;
+}
+.slide img {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+  background: white; outline: 1px solid #ece8e8;
+  box-shadow: 0 4px 20px #3023280a;
+  transition: transform .42s ease;
+}
+.slide[data-state="current"] {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: default;
+}
+.slide[data-state="side"] { opacity: .38; pointer-events: auto; cursor: pointer; }
+.slide[data-state="side"] img { transform: scaleY(.84) scaleX(.84); }
+.slide[data-state="side"][data-dir="-1"] img { transform-origin: right; }
+.slide[data-state="side"][data-dir="1"] img { transform-origin: left; }
+@media (hover:hover) { .slide[data-state="side"]:hover { opacity: .78; } }
+.controls { display: flex; align-items: center; justify-content: center; margin-top: 12px; gap: 12px; }
+button { font: 24px Arial,sans-serif; color: #363636; background: transparent; border: 0; border-radius: 50%; width: 44px; height: 44px; cursor: pointer; }
+button:hover { background: #e2fed9; }
+output { font-size: 14px; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+footer { width: min(94%,1448px); text-align: center; margin: 0 auto; border-top: 1px solid #eee; color: #666; font-size: 14px; padding: 12px 0 22px; }
+@media (max-width: 720px) {
+  nav { gap: 0; justify-content: space-evenly; font-size: clamp(9px,2.6vw,13px); letter-spacing: .5px; }
+  section { --width: 88vw; --gap: 7px; }
+  .caption { display: block; }
+  h1 { font-size: 18px; margin-bottom: 5px; }
+  .caption span { font-size: 12px; }
+  footer { font-size: 10px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  nav,footer { padding: 7px 0; font-size: 10px; }
+  section { --width: min(76vw, calc((100svh - 148px) * 16 / 9)); margin: 4px auto; }
+  .caption { display: flex; gap: 10px; margin-bottom: 6px; }
+  h1 { font-size: 14px; margin: 0; }
+  .caption span { font-size: 10px; }
+  .controls { margin-top: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide img { transition: none; }
+}
+
+
+@media (max-width: 720px) {
+  nav a {
+    font-size: 10px;
+    padding: 8px 4px;
+  }
+}
+
+
+
+/* Image protection */
+
+.slide img {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
+}
+
+
+
+/* =========================================================
+   SLIDE CAPTION
+   ========================================================= */
+
+.slide-caption {
+  width: 100%;
+  min-height: 4.8em;
+
+  margin: 16px 0 0;
+  padding: 0;
+
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+
+  color: #777;
+  text-align: left;
+}
+
+
+/* Hide empty captions */
+
+.slide-caption:empty {
+  display: none;
+}
+
+
+/* Mobile */
+
+@media (max-width: 720px) {
+
+  .slide-caption {
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 12px;
+    min-height: 7.5em;
+  }
+
+}
+section{--width:min(70vw,1100px);margin:10px auto}
+.intro,.slide-caption{width:min(88vw,1100px);margin-left:50%;transform:translateX(-50%)}
+.intro{margin-bottom:14px}h2{font-size:16px;font-weight:500;margin:4px 0 7px}
+.info,.intro p,.slide-caption{font-size:13px;line-height:1.4;color:#555}
+.info{color:#717171}.intro p{margin:6px 0 0}
+.slide-caption{min-height:2.9em;margin-top:12px}
+.controls{margin:2px 0}
+.slide[data-state=current]{cursor:zoom-in}
+dialog{border:none;padding:0;max-width:98vw;max-height:95svh}
+dialog::backdrop{background:#111c}dialog img{width:min(98vw,168svh);display:block;cursor:zoom-out}
+dialog button{position:fixed;top:8px;right:10px;background:white}
+@media(min-width:961px){section{--width:min(70vw,1100px,max(560px,calc((100svh - 350px)*1.7778)))}}
+@media(max-width:960px){section{--width:88vw}.slide-caption{min-height:5.6em}}
+@media(max-width:560px){.slide-caption{min-height:8.4em}.intro p{font-size:13px}nav a{font-size:clamp(8px,2.55vw,11px)}}
+details{font:14px/1.55 Arial;color:#495764;margin:8px auto 16px;width:min(88vw,1100px);position:relative;left:50%;transform:translateX(-50%)}
+summary{cursor:pointer;width:fit-content}details p{max-width:78ch}
+@media(max-width:720px){dialog{overflow:auto}dialog img{width:1040px;max-width:none}dialog button{z-index:5}.slide-caption{font-size:14px}}
+</style></head><body>
+<nav><a href="../../index.html">HOME</a><a href="../about.html">ABOUT</a><a href="../work.html">WORKS</a><a href="../process.html">PROCESS</a><a href="../lines_and_lens.html">LINES &amp; LENS</a></nav>
+<main><section aria-label="Rising Phoenix project gallery">
+<div class="intro"><h1>Rising Phoenix</h1>
+<h2>How Can Mobile Home Parks Stay Cooler in Extreme Heat?</h2>
+<div class="info">MIT · Spring 2026 · 4.433 People, Planet, Property<br>In collaboration with Daniel Harianto, Ralph Lin and Gabriela Sarri-Tobar</div>
+<p>As extreme heat intensifies in Phoenix, mobile home residents face disproportionate risks of indoor overheating and rising energy costs. Focusing on ZIP code 85009, this project integrates climate projections, building performance simulation, and Urban Building Energy Modeling (UBEM) to evaluate retrofit strategies across individual homes and the broader neighborhood. By comparing thermal comfort, energy consumption, retrofit costs, and carbon emissions under different scenarios, we explored how architectural interventions and urban policies could improve heat resilience while maintaining housing affordability.</p></div>
+<div class="stage"></div>
+<p class="slide-caption" id="slide-caption" aria-live="polite"></p>
+<div class="controls"><button id="prev" aria-label="Previous slide">←</button><output></output><button id="next" aria-label="Next slide">→</button><button onclick="zoom()" aria-label="Enlarge slide" title="Enlarge slide">⤢</button></div>
+<details><summary>Project notes</summary><p id="more"></p></details></section></main><footer>© 2026 YaJu Lee. All rights reserved.</footer>
+<dialog aria-label="Enlarged slide"><img draggable="false"><button aria-label="Close">×</button></dialog>
+<script type="application/json" id="captions">["How can families keep a mobile home cool without driving up summer bills? At Catalina Village in Phoenix, we tested two retrofits and looked for places residents could go when cooling at home falls short.", "About 52,000 people live in ZIP code 85009. In 2024, 27.3% lived below the poverty line, including 39% of children and 21% of seniors. Sparse tree cover, industrial sites and two highways leave many families exposed to heat.", "We chose 2050 to match Phoenix\u2019s carbon neutrality target. Under SSP2-4.5, the model projects about 5 heat waves in 2025 and 14 in 2075. By 2100, the heat season could stretch from March through November.", "Mobile homes offer relatively affordable housing. Many older units predate the 1976 federal construction standards. We held the floor plan constant to compare how changes to the roof and walls affect indoor comfort.", "Both retrofits use air conditioning and LED lighting. We modeled SkyCool as a roof coating that reflects 90% of incoming sunlight. The awnings pay back sooner, but the roof canopy and insulation keep the home cooler for longer.", "The share of hours above the comfort threshold (PMV > 1) falls from 23.2% to 17.9% and then 4.3%. Severe overheating falls from 1.4% to zero in the deep retrofit, though some summer hours remain uncomfortable.", "Awnings reduce heat gain through windows. The deep retrofit further limits heat transfer through the roof. With less heat entering the home, the air conditioner uses less electricity, bringing the annual bill below baseline.", "The model projects large emissions reductions by 2045 in scenarios with retrofit adoption. The incentive changes estimated acceptance by just 0.6 percentage points. Whether owners make the upgrades matters more.", "At Lot 117, 1001 N 43rd Avenue, an air gap lets heat escape between the roof and canopy. Phoenix could subsidize canopies or require park owners to provide shade across the repeated lots.", "Schools such as Alta E. Butler Elementary could offer emergency cooling alongside churches and mobile cooling centers. Shade trees and workshops on heat risks and home cooling could also help residents through the summer."]</script>
+<script>
+const notes=["On the hottest days, families need cooling most, just as electricity use and bills peak. We asked which upgrades could reduce both indoor heat and the cost of running an air conditioner, and what a city could do for households unable to pay for those upgrades.", "Many households in this part of south-central Phoenix are Latino families with young children. The 2024 American Community Survey estimates that 53% of residents moved here between 2010 and 2017. The maps show where mobile homes cluster relative to parks and tree cover. The two percentages above the maps refer to Arizona statewide.", "Phoenix historically averaged more than 111 days a year at or above 100\u00b0F. The projection shows more days above that threshold and week-long heat waves as early as May. Red indicates heat waves and blue indicates cold spells. Darker reds indicate a higher heat index. The blue wind-speed scale differs between the charts. The rows show consecutive years for RMY and five-year intervals for FRMY.", "The prototype has three bedrooms and two bathrooms in 1,140 square feet. We examined the windows, timber-framed walls and insulated roof together to identify where shade could keep solar heat out before it reached the living space.", "The shallow option uses awnings on both sides. The deep option adds insulation and separates the canopy from the roof so air can circulate. We favored the deep retrofit for thermal comfort, although the higher upfront cost and longer payback make it harder to finance.", "PMV stands for predicted mean vote, a measure of how warm or cool occupants are likely to feel. We counted hours above +1 as overheating. The annual totals conceal a seasonal pattern. Much of the remaining discomfort falls in summer, when access to another cool space matters most.", "Cooling dominates the baseline energy demand. Efficient lighting helps both cases, but the shallow upgrade still leaves a substantial cooling load. Increased electricity spending outweighs the gas savings. In the deep case, roof shade and insulation reduce heat gains and losses enough to lower overall demand and the annual bill.", "The green curve in the upper chart shows more homes using less energy per square meter under the deep retrofit. In the lower chart, annual emissions remain close to 30,000 tonnes of CO\u2082 in 2050 without adoption. Modeled acceptance does not guarantee that owners will install the upgrades.", "The repeated lot layout suggests that one canopy design could serve many homes. The right image illustrates a proposal. A next step would be to test different roof materials and shading systems on older single-story homes and ask residents and owners what they could afford.", "Most mobile homes fall outside the existing cooling network. We mapped schools as possible emergency sites, especially in the north of the district. Longer-term measures include a more diverse mix of shade trees, information on heat risks and cooling technologies, and financial support for roof canopies."];
+const titles=["Rising Phoenix", "Why focus on mobile homes?", "A longer season of extreme heat", "Mobile home construction", "Retrofit costs and payback periods", "Annual overheating hours", "Cooling demand and household energy bills", "What changes across the district?", "Roof canopies at Catalina Village", "Could schools close the cooling center gap?"];
+const files=[
+  "../../assets/images/process_images/process_project_images/ppp/01.jpg?v=7",
+  "../../assets/images/process_images/process_project_images/ppp/02.jpg?v=7",
+  "../../assets/images/process_images/process_project_images/ppp/03.gif?v=8",
+  "../../assets/images/process_images/process_project_images/ppp/04.jpg?v=7",
+  "../../assets/images/process_images/process_project_images/ppp/05.jpg?v=7",
+  "../../assets/images/process_images/process_project_images/ppp/06.gif?v=8",
+  "../../assets/images/process_images/process_project_images/ppp/07.jpg?v=7",
+  "../../assets/images/process_images/process_project_images/ppp/08.jpg?v=7",
+  "../../assets/images/process_images/process_project_images/ppp/09.jpg?v=7",
+  "../../assets/images/process_images/process_project_images/ppp/10.jpg?v=7"
+];
+const modal=document.querySelector('dialog');
+function zoom(){
+ const img=modal.querySelector('img');
+ img.src=files[current];img.alt=titles[current];
+ modal.showModal();
+}
+modal.onclick=()=>modal.close();
+modal.oncontextmenu=e=>e.preventDefault();
+const stage = document.querySelector(".stage");
+const folder = stage.closest("section").dataset.folder;
+
+const captions = JSON.parse(
+  document.querySelector("#captions")?.textContent || "[]",
+);
+
+const slideCaption = document.querySelector("#slide-caption");
+
+const total = titles.length;
+
+const page = (n) => String(n).padStart(2, "0");
+
+let current = 0;
+let swiped = false;
+
+/* =========================================================
+   CREATE SLIDES
+   ========================================================= */
+
+const slides = titles.map((title, i) => {
+  const slide = document.createElement("div");
+
+  slide.className = "slide";
+
+  const image = new Image();
+
+  image.alt = title;
+  image.draggable = false;
+
+  slide.append(image);
+
+  /* Only adjacent slides are clickable */
+
+  slide.addEventListener("click", (event) => {
+    if (swiped && event.detail) return;
+
+    if (i !== current) {
+      show(i);
+    } else {
+      zoom();
+    }
+  });
+
+  stage.append(slide);
+
+  return slide;
+});
+
+/* =========================================================
+   DISPLAY CURRENT SLIDE
+   ========================================================= */
+
+function show(index) {
+  current = (index + total) % total;
+
+  slides.forEach((slide, i) => {
+    let offset = i - current;
+
+    if (offset > total / 2) offset -= total;
+    if (offset < -total / 2) offset += total;
+
+    const distance = Math.abs(offset);
+
+    slide.style.setProperty("--place", Math.max(-2, Math.min(2, offset)));
+
+    slide.dataset.dir = Math.sign(offset);
+
+    slide.dataset.state =
+      distance === 0 ? "current" : distance === 1 ? "side" : "hidden";
+
+    slide.setAttribute("aria-hidden", String(distance !== 0));
+
+    slide.title =
+      distance === 0 ? "" : offset < 0 ? "Previous slide" : "Next slide";
+
+    /* Load nearby images */
+
+    if (distance <= 2 && !slide.firstChild.hasAttribute("src")) {
+      slide.firstChild.src = files[i];
+    }
+  });
+
+  document.querySelector("output").textContent =
+    page(current + 1) + " / " + page(total);
+
+  /* Update slide caption */
+
+  if (slideCaption) {
+    document.querySelector("#more").textContent=notes[current];slideCaption.textContent = captions[current] || "";
+  }
+}
+
+/* =========================================================
+   ARROW BUTTONS
+   ========================================================= */
+
+document.querySelector("#prev").onclick = () => {
+  show(current - 1);
+};
+
+document.querySelector("#next").onclick = () => {
+  show(current + 1);
+};
+
+/* =========================================================
+   KEYBOARD NAVIGATION
+   ========================================================= */
+
+document.addEventListener("keydown", (e) => {
+  if (modal.open || e.altKey || e.metaKey || e.ctrlKey) return;
+
+  if (e.key === "ArrowRight") {
+    show(current + 1);
+  }
+
+  if (e.key === "ArrowLeft") {
+    show(current - 1);
+  }
+});
+
+/* =========================================================
+   SWIPE NAVIGATION
+   ========================================================= */
+
+let start;
+
+stage.addEventListener("pointerdown", (e) => {
+  swiped = false;
+
+  start = e.isPrimary ? [e.clientX, e.clientY] : null;
+});
+
+stage.addEventListener("pointercancel", () => {
+  start = null;
+});
+
+stage.addEventListener("pointerup", (e) => {
+  if (!start) return;
+
+  const dx = e.clientX - start[0];
+  const dy = e.clientY - start[1];
+
+  start = null;
+
+  if (Math.abs(dx) > Math.max(35, Math.abs(dy))) {
+    swiped = true;
+
+    show(current + (dx < 0 ? 1 : -1));
+  }
+});
+
+/* =========================================================
+   IMAGE PROTECTION
+   ========================================================= */
+
+/* Disable right-click */
+
+stage.addEventListener("contextmenu", (e) => {
+  e.preventDefault();
+});
+
+/* Disable image dragging */
+
+stage.addEventListener("dragstart", (e) => {
+  e.preventDefault();
+});
+
+/* =========================================================
+   INITIALIZE
+   ========================================================= */
+
+show(0);
+</script></body></html>
