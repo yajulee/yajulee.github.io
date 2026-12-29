@@ -1,0 +1,320 @@
+html {
+  scrollbar-gutter: stable;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font: 16px Roboto, Arial, sans-serif;
+  color: #292929;
+}
+/* HEADER */
+
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 100px;
+  margin-top: 10px;
+  padding: 0;
+
+  font-family: "Roboto", Arial, "Helvetica Neue",
+    Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+nav a {
+  padding: 8px;
+
+  font-size: 1.15em;
+  line-height: 1.5;
+  letter-spacing: 1px;
+
+  color: #bbbbbb;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: color 0.2s;
+}
+
+nav a:hover,
+nav a:focus {
+  color: #000;
+}
+
+@media (min-width: 721px) and (max-width: 1024px) {
+  nav {
+    gap: clamp(12px, 5vw, 60px);
+  }
+}
+main { flex: 1; display: grid; align-items: center; overflow: hidden; }
+section {
+  --width: min(68vw, 1100px);
+  --gap: clamp(10px, 1.6vw, 28px);
+
+  width: var(--width);
+  margin: 8px auto;
+}
+
+/* =========================================================
+   PROJECT INTRODUCTION
+   ========================================================= */
+
+.project-intro {
+  text-align: left;
+  margin-bottom: 14px;
+}
+
+
+/* Project title */
+
+.project-intro h1 {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 3px 0;
+}
+
+
+/* Research question */
+
+.project-intro h2 {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0 0 5px 0;
+}
+
+
+/* Course information */
+
+.project-info {
+  font-size: 13px;
+  font-weight: 400;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+
+/* Project description */
+
+.project-description {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #555;
+
+  margin: 0;
+  padding: 0;
+}
+
+
+/* Mobile */
+
+@media (max-width: 720px) {
+
+  .project-intro {
+    margin-bottom: 16px;
+  }
+
+  .project-intro h1 {
+    font-size: 19px;
+  }
+
+  .project-intro h2 {
+    font-size: 15px;
+  }
+
+  .project-info {
+    font-size: 11px;
+    margin-bottom: 12px;
+  }
+
+  .project-description {
+    font-size: 13px;
+  }
+
+}
+.stage { position: relative; aspect-ratio: 16 / 9; touch-action: pan-y pinch-zoom; }
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateX(calc(var(--place) * (100% + var(--gap))));
+  transition: transform .42s ease, opacity .32s;
+  pointer-events: none;
+  user-select: none;
+}
+.slide img {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+  background: white; outline: 1px solid #ece8e8;
+  box-shadow: 0 4px 20px #3023280a;
+  transition: transform .42s ease;
+}
+.slide[data-state="current"] {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: default;
+}
+.slide[data-state="side"] { opacity: .38; pointer-events: auto; cursor: pointer; }
+.slide[data-state="side"] img { transform: scaleY(.84) scaleX(.84); }
+.slide[data-state="side"][data-dir="-1"] img { transform-origin: right; }
+.slide[data-state="side"][data-dir="1"] img { transform-origin: left; }
+@media (hover:hover) { .slide[data-state="side"]:hover { opacity: .78; } }
+.controls { display: flex; align-items: center; justify-content: center; margin-top: 12px; gap: 12px; }
+button { font: 24px Arial,sans-serif; color: #363636; background: transparent; border: 0; border-radius: 50%; width: 44px; height: 44px; cursor: pointer; }
+button:hover { background: #e2fed9; }
+output { font-size: 14px; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+footer { width: min(94%,1448px); text-align: center; margin: 0 auto; border-top: 1px solid #eee; color: #666; font-size: 14px; padding: 12px 0 22px; }
+@media (max-width: 720px) {
+  nav { gap: 0; justify-content: space-evenly; font-size: clamp(9px,2.6vw,13px); letter-spacing: .5px; }
+  section { --width: 88vw; --gap: 7px; }
+  .caption { display: block; }
+  h1 { font-size: 18px; margin-bottom: 5px; }
+  .caption span { font-size: 12px; }
+  footer { font-size: 10px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  nav,footer { padding: 7px 0; font-size: 10px; }
+  section { --width: min(76vw, calc((100svh - 148px) * 16 / 9)); margin: 4px auto; }
+  .caption { display: flex; gap: 10px; margin-bottom: 6px; }
+  h1 { font-size: 14px; margin: 0; }
+  .caption span { font-size: 10px; }
+  .controls { margin-top: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide img { transition: none; }
+}
+
+
+@media (max-width: 720px) {
+  nav a {
+    font-size: 10px;
+    padding: 8px 4px;
+  }
+}
+
+
+
+/* Image protection */
+
+.slide img {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
+}
+
+
+
+/* =========================================================
+   SLIDE CAPTION
+   ========================================================= */
+
+.slide-caption {
+  width: 100%;
+  min-height: 4.8em;
+
+  margin: 16px 0 0;
+  padding: 0;
+
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+
+  color: #777;
+  text-align: left;
+}
+
+
+/* Hide empty captions */
+
+.slide-caption:empty {
+  display: none;
+}
+
+
+/* Mobile */
+
+@media (max-width: 720px) {
+
+  .slide-caption {
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 12px;
+    min-height: 7.5em;
+  }
+
+}
+
+
+
+
+
+/* =========================================================
+   DESKTOP — FIT TO VIEWPORT
+   ========================================================= */
+
+@media (min-width: 1025px) and (min-height: 650px) {
+
+  body {
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  main {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  section {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+
+    min-height: 0;
+    margin: 8px auto;
+  }
+
+  .stage {
+    position: relative;
+
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    min-height: 0;
+    min-width: 0;
+
+    aspect-ratio: 16 / 9;
+
+    justify-self: center;
+    align-self: center;
+  }
+
+  .slide-caption {
+    margin-top: 12px;
+    min-height: 4.2em;
+    line-height: 1.4;
+  }
+
+  .controls {
+    margin-top: 4px;
+  }
+
+  footer {
+    padding: 8px 0 12px;
+  }
+
+}

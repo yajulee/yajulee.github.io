@@ -160,3 +160,28 @@ window.addEventListener("resize", () => {
   });
 
 });
+
+
+
+/* =========================================================
+   IMAGE PROTECTION
+   ========================================================= */
+
+document.querySelectorAll(".floating-item").forEach((item) => {
+
+  // Disable right-click
+  item.addEventListener("contextmenu", (event) => {
+    event.preventDefault();
+  });
+
+  // Disable dragging
+  item.addEventListener("dragstart", (event) => {
+    event.preventDefault();
+  });
+
+  // Disable image dragging
+  item.querySelectorAll("img").forEach((img) => {
+    img.draggable = false;
+  });
+
+});

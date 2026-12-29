@@ -413,13 +413,12 @@ p{
   .name {grid-area: 3/2/4/3;}
   .text_work {grid-area: 3/1/4/2;}
   .post_2 {grid-area: 4/1/5/3;}
-  .text_keywords {grid-area: 5/1/6/2; font-size: 36px; -webkit-text-stroke: 0.8px #fff;}
   .post_5 {grid-area: 5/2/6/3;}
   .nav_linesandlens {grid-area: 6/1/7/2;}
   .text_linesandlens {grid-area: 7/1/8/2;}
   .post_4 {grid-area: 6/2/8/3;}
   .post_3 {grid-area: 8/1/9/3;}
-  .keywords{margin: 5px; margin-top: 25px;}
+  
 
   h1{font-size: 75px;}
   h2{font-size: 40px;}
@@ -446,7 +445,130 @@ p{
 }
 
 
+/* =========================================================
+   PROCESS — HOME PAGE
+   ========================================================= */
 
+/* Process outer grid */
+
+.container_2 > .process-wrapper {
+  grid-area: 5 / 1 / 7 / 2;
+
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: inherit;
+}
+
+
+/* Process clickable area */
+
+.process-card {
+  display: grid;
+  grid-template-rows: 60px auto;
+  gap: inherit;
+
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+
+/* Process heading */
+
+.process-card .nav_heading {
+  display: flex;
+  align-items: center;
+  padding-block: 0;
+}
+
+
+/* Research focus */
+
+.text_process p {
+  text-align: left;
+}
+
+
+/* Beyond Urban Renewal GIF */
+
+.process-gif {
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.process-gif img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  display: block;
+}
+
+
+/* Hover transition */
+
+.process-card > .grain {
+  transition:
+    background 0.2s,
+    border-radius 0.2s;
+}
+
+
+/* Both cells turn green together */
+
+.process-card:hover > .grain,
+.process-card:focus-visible > .grain {
+  background-color: var(--highlight-green);
+}
+
+
+/* Reduce grain texture on hover */
+
+.process-card:hover > .grain::before,
+.process-card:focus-visible > .grain::before {
+  opacity: 0.15;
+}
+
+
+/* Rounded top corners */
+
+.process-card:hover .nav_heading,
+.process-card:focus-visible .nav_heading {
+  border-radius: 22px 22px 0 0;
+}
+
+
+/* Rounded bottom corners */
+
+.process-card:hover .text_process,
+.process-card:focus-visible .text_process {
+  border-radius: 0 0 22px 22px;
+}
+
+
+/* PROCESS — TABLET */
+
+@media (max-width: 1024px) {
+  .container_2 > .process-wrapper {
+    grid-area: 5 / 1 / 6 / 2;
+  }
+
+  .process-card {
+    grid-template-rows: 75px auto;
+  }
+}
+
+
+/* PROCESS — MOBILE */
+
+@media (max-width: 480px) {
+  .process-card {
+    grid-template-rows: 35px auto;
+  }
+}
 
 
 

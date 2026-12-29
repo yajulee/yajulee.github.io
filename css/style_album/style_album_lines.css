@@ -4,6 +4,10 @@
   --main-max-width: 1200px;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 html, body {
   background: var(--background, white);
   font-family: 'Roboto', Arial, 'Helvetica Neue', Helvetica, sans-serif;
@@ -215,7 +219,11 @@ p{
 
 
 
-@media (min-width: 481px) and (max-width: 1024px) {}
+@media (min-width: 481px) and (max-width: 1024px) {
+  .header-nav {
+    gap: 60px;
+  }
+}
 
 
 @media (min-width: 1025px) {}

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Temporary Urbanism / YaJu Lee</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="../../css/style_process_project/process_gallery.css"
+    />
+    <style>
+      .food { margin: 6px auto; display: grid; grid-template-rows: auto minmax(0,1fr) auto auto; }
+      .food h1 { font-size: 21px; line-height: 1.2; margin: 0; }
+      .food h2 { margin: 3px 0; font-size: 16px; font-weight: 500; line-height: 1.3; }
+      .food .credits, .food p { font-size: 13px; line-height: 1.4; color: #555; }
+      .food .credits { margin-top: 5px; color: #707070; }
+      .credits a { color: inherit; text-underline-offset: 3px; text-decoration-color: #bbb; }
+      .credits a:hover { color: #111; }
+      .food p { margin: 6px 0 12px; }
+      .food .viewer { display: grid; place-items: center; position: relative; min-width: 0; min-height: 0; touch-action: pan-y pinch-zoom; }
+      .viewer figure { margin: 0; position: absolute; width: 100%; aspect-ratio: var(--ratio); max-height: 100%; transition: transform .4s ease, opacity .3s; }
+      .viewer video, .viewer img { width: 100%; height: 100%; object-fit: contain; display: block; outline: 1px solid #eee; }
+      .viewer img { user-select: none; -webkit-touch-callout: none; }
+      .viewer { --ratio: 16/9; --gap: clamp(8px, 1.6vw, 28px); }
+      .viewer figure { margin: 0; opacity: 0; pointer-events: none; transform: translateX(calc(var(--pos,0) * (100% + var(--gap)))) scale(.84); }
+      .viewer figure.active { opacity: 1; transform: none; pointer-events: auto; }
+      .viewer figure.side { opacity: .36; cursor: pointer; pointer-events: auto; }
+      .viewer figure.side:hover { opacity: .7; }
+      .viewer figure.side > * { pointer-events: none; }
+      .viewer figure.left { transform-origin: right; }
+      .viewer figure.right { transform-origin: left; }
+      .food .note { margin: 10px 0 0; color: #666; min-height: 2.8em; }
+      .food .controls { margin: 0; }
+      @media(min-width: 961px) and (min-height: 650px) {
+        section.food { height: calc(100svh - 128px); width: min(76vw, 1140px); }
+        .food .viewer { container-type: size; }
+        .food .viewer figure { width: min(100cqw,calc(100cqh * (var(--ratio)))); }
+      }
+      @media(max-width: 960px), (max-height: 649px) {
+        section.food { height: auto; width: min(88vw,880px); display: block; margin: 14px auto; }
+        .food .viewer { aspect-ratio: 16/9; }
+      }
+      @media(max-width: 800px) {
+        nav { gap: 0; justify-content: space-evenly; font-size: clamp(8px,2.45vw,13px); }
+        nav a { padding: 8px 2px; letter-spacing: .45px; }
+        .food h2 { font-size: 15px; }
+        .food .credits, .food p { font-size: 12px; }
+      }
+      @media(prefers-reduced-motion: reduce) { .viewer figure { transition: none; } }
+    </style>
+
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Main">
+        <a href="../../index.html">HOME</a>
+        <a href="../about.html">ABOUT</a>
+        <a href="../work.html">WORKS</a>
+        <a href="../process.html" aria-current="true">PROCESS</a>
+        <a href="../lines_and_lens.html">LINES &amp; LENS</a>
+      </nav>
+    </header>
+    <main>
+      <section class="food" aria-label="Temporary Urbanism" aria-roledescription="carousel">
+        <div class="project-intro">
+          <h1>Temporary Urbanism</h1>
+          <h2>How Do Small-Scale Interventions Shape Public Life?</h2>
+          <div class="credits">
+            MIT · Spring 2026 · Course project for 11.320 Digital City Design Workshop<br>
+            In collaboration with Natalie Ng<br>
+            Exhibited at <a href="https://mitfuturefest.org/program" target="_blank" rel="noopener noreferrer">MIT Future Fest 2026</a> · MET Warehouse Open House
+          </div>
+          <p>When a plaza looks busier, are more people stopping or are they staying longer? We used computer vision to track pedestrian movement at Harvard’s Science Center Plaza over four afternoons. On days with a food truck, a larger share of visitors sat down, but we found no significant difference in how long they stayed seated.</p>
+        </div>
+        <div class="viewer">
+          <figure id="film" class="active">
+            <video controls autoplay muted loop playsinline preload="metadata" controlslist="nodownload" aria-label="Temporary Urbanism research film" poster="../../assets/images/process_images/process_project_images/FoodTruck/Preview.jpg"
+              src="../../assets/images/process_images/process_project_images/FoodTruck/FoodTruck.mp4"></video>
+          </figure>
+        </div>
+        <p class="note" id="note"></p>
+        <div class="controls">
+          <button type="button" id="prev" aria-label="Previous slide">←</button>
+          <output aria-live="polite" aria-atomic="true"></output>
+          <button type="button" id="next" aria-label="Next slide">→</button>
+        </div>
+      </section>
+    </main>
+    <footer>© 2026 YaJu Lee. All rights reserved.</footer>
+    <script>
+      const viewer = document.querySelector('.viewer');
+      const video = viewer.querySelector('video');
+      const notes = [
+        "Research film by Natalie Ng and YaJu Lee. Pedestrian tracking and activity density at Harvard’s Science Center Plaza.",
+        "Temporary Urbanism, a course project by Natalie Ng and YaJu Lee for MIT 11.320, Spring 2026.",
+        "We asked who sat down, how long they stayed and whether people went from the food truck to the seats.",
+        "We compared four afternoons from 3 to 4 pm in April 2026. Both truck days fell on Mondays.",
+        "We used YOLO11x and ByteTrack to follow pedestrians. Our thresholds were 60 seconds in the seating area and 30 seconds at the truck.",
+        "After merging fragmented IDs and filtering out tracks shorter than five seconds, we retained 7,521 tracks.",
+        "The share of visits that included a stop in the seating area rose from 1.6% without a food truck to 4.7% with one.",
+        "At a typical moment, 30% of people were sitting or stopping at the truck on truck days, compared with 13% on other days.",
+        "Median sitting time was 2.2 minutes on truck days and 1.9 minutes on other days. The difference was not statistically significant.",
+        "Three of 36 people who stopped at the truck later used the seating area. Crowded queues may have caused us to miss some transitions."
+];
+      const folder = "../../assets/images/process_images/process_project_images/FoodTruck/";
+      for (let n = 1; n < notes.length; n++) {
+        const figure = document.createElement("figure");
+        const img = new Image();
+        img.alt = notes[n];
+        img.draggable = false;
+        img.src = folder + String(n).padStart(2, "0") + ".jpg";
+        figure.append(img);
+        viewer.append(figure);
+      }
+      const items = [...viewer.querySelectorAll("figure")];
+      let current = 0;
+      function show(index) {
+        current = (index + items.length) % items.length;
+        items.forEach((item,n) => {
+          let offset = n - current;
+          if (offset > items.length/2) offset -= items.length;
+          if (offset < -items.length/2) offset += items.length;
+          item.className = !offset ? 'active' : (Math.abs(offset) === 1 ? 'side ' : '') + (offset < 0 ? 'left' : 'right');
+          item.style.setProperty('--pos', Math.max(-2, Math.min(2, offset)));
+          item.setAttribute('aria-hidden', String(offset !== 0));
+        });
+        document.querySelector('#note').textContent = notes[current];
+        document.querySelector('output').textContent = String(current + 1).padStart(2,'0') + ' / ' + items.length;
+        video.tabIndex = current ? -1 : 0;
+        if (current) video.pause();
+        else video.play().catch(() => {});
+      }
+      document.querySelector('#prev').onclick = () => show(current-1);
+      document.querySelector('#next').onclick = () => show(current+1);
+      document.addEventListener('keydown', e => {
+        if (e.target === video || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (['ArrowRight','ArrowLeft'].includes(e.key)) { e.preventDefault(); show(current + (e.key === 'ArrowRight' ? 1 : -1)); }
+      });
+      let start, swiped = false;
+      viewer.onpointerdown = e => { swiped = false; start = e.isPrimary ? [e.clientX,e.clientY] : null; };
+      viewer.onpointercancel = () => start = null;
+      viewer.onpointerup = e => {
+        if (!start) return;
+        const dx = e.clientX - start[0], dy = e.clientY - start[1];
+        start = null;
+        if (Math.abs(dx) > Math.max(45, Math.abs(dy))) { swiped = true; show(current + (dx < 0 ? 1 : -1)); }
+      };
+      items.forEach((item,n) => item.onclick = () => { if (!swiped && current !== n) show(n); });
+      viewer.oncontextmenu = e => e.preventDefault();
+      show(0);
+    </script>
+  </body>
+</html>

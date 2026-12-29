@@ -410,7 +410,78 @@ body {
   margin: 0;
 }
 
+/* =========================================================
+   FOLDER POSITIONS AND DIMENSIONS
+   ========================================================= */
 
+/* 01 Empty */
+
+.folder-empty {
+  --x: 18%;
+  --y: 48%;
+  --w: 222px;
+  --h: 252px;
+}
+
+
+/* 02 Thesis */
+
+.folder-thesis {
+  --x: 48%;
+  --y: 82%;
+  --w: 480px;
+  --h: 300px;
+}
+
+
+/* 03 Gaze */
+
+.folder-gaze {
+  --x: 52%;
+  --y: 5%;
+  --w: 366px;
+  --h: 252px;
+}
+
+
+/* 04 PPP */
+
+.folder-ppp {
+  --x: 8%;
+  --y: 85%;
+  --w: 360px;
+  --h: 216px;
+}
+
+
+/* 05 Food Truck */
+
+.folder-foodtruck {
+  --x: 88%;
+  --y: 15%;
+  --w: 300px;
+  --h: 342px;
+}
+
+
+/* 06 Pipe */
+
+.folder-pipe {
+  --x: 85%;
+  --y: 88%;
+  --w: 306px;
+  --h: 252px;
+}
+
+
+/* 07 Modeling Pedestrian Activity */
+
+.folder-pedestrian {
+  --x: 5%;
+  --y: 12%;
+  --w: 480px;
+  --h: 270px;
+}
 
 /* =========================================================
    MOBILE
@@ -443,16 +514,55 @@ body {
   }
 
 
-  .floating-item {
-    transform-origin: top left;
+   .floating-item {
+    width: calc(var(--w) * 0.42);
+    height: calc(var(--h) * 0.42);
   }
 
-
   .file-card {
-    --fold: 26px;
-
-    /* slightly thicker on mobile too */
+    --fold: 18px;
     --line: 1.5px;
+  }
+
+  .file-card.full-image {
+    --fold: 14px;
+  }
+
+  /* ---------- MOBILE FOLDER POSITIONS ---------- */
+
+  .folder-empty {
+    --x: 12%;
+    --y: 85%;
+  }
+
+  .folder-thesis {
+    --x: 8%;
+    --y: 61%;
+  }
+
+  .folder-gaze {
+    --x: 94%;
+    --y: 22%;
+  }
+
+  .folder-ppp {
+    --x: 92%;
+    --y: 43%;
+  }
+
+  .folder-foodtruck {
+    --x: 10%;
+    --y: 32%;
+  }
+
+  .folder-pipe {
+    --x: 90%;
+    --y: 79%;
+  }
+
+  .folder-pedestrian {
+    --x: 5%;
+    --y: 4%;
   }
 
 
@@ -504,6 +614,10 @@ body {
     min-height: 700px;
   }
 
+    .floating-item {
+    width: calc(var(--w) * 0.68);
+    height: calc(var(--h) * 0.68);
+  }
 
   .file-card {
     --fold: 38px;
@@ -526,3 +640,7 @@ body {
     margin: 0 14px 14px 14px;
   }
 }
+
+
+
+

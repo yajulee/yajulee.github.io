@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HI!(?) · A Mechanical Skirt / YaJu Lee</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="../../css/style_process_project/process_gallery.css"
+    />
+    <script defer src="../../javascript/process-gallery.js"></script>
+    <style>
+      .skirt .project-intro { margin: 0 0 12px; text-align: left; }
+      .skirt h1 { margin: 0; font: 500 21px/1.2 Roboto, Arial, sans-serif; }
+      .skirt h2 { margin: 3px 0; font: 500 16px/1.25 Roboto, Arial, sans-serif; }
+      .skirt .project-info { color: #777; font-size: 13px; margin: 5px 0; }
+      .skirt .project-description { font-size: 13px; line-height: 1.4; color: #555; margin: 6px 0 0; }
+      .skirt .stage { aspect-ratio: 2048 / 1325; margin-inline: auto; max-width: 100%; }
+      .skirt .slide-caption { margin: 10px 0 0; min-height: 3.2em; }
+      @media (min-width: 1025px) and (min-height: 650px) {
+        section.skirt { display: grid; grid-template-rows: auto minmax(0,1fr) auto auto; 
+          height: calc(100svh - 126px); margin: 4px auto; }
+        .skirt .stage { height: 100%; width: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Main">
+        <a href="../../index.html">HOME</a>
+        <a href="../about.html">ABOUT</a>
+        <a href="../work.html">WORKS</a>
+        <a href="../process.html" aria-current="true">PROCESS</a>
+        <a href="../lines_and_lens.html">LINES &amp; LENS</a>
+      </nav>
+    </header>
+    <main>
+      <section class="skirt"
+        aria-label="Mechanical skirt drawings and prototype"
+        aria-roledescription="carousel"
+        data-folder="../../assets/images/process_images/process_project_images/skirt/"
+      >
+        <div class="project-intro">
+          <h1>HI!(?) · A Mechanical Skirt</h1>
+          <h2>From Building Infrastructure to Body Extension</h2>
+          <div class="project-info">MIT · Fall 2025 · 4.118 Creative Computation<br>
+            In collaboration with Leo Lui</div>
+          <p class="project-description">Typically concealed within walls and beneath streets, PVC pipes form part of the infrastructure that sustains urban life. This project brings these components to the scale of the human body, assembling modified pipe fittings, syringes, and flexible tubing into a wearable mechanical structure. Through a playful response to the awkwardness of an unanswered wave, the skirt amplifies a simple gesture into a spatial performance.</p>
+        </div>
+        <div class="stage"></div>
+
+        <!-- Slide Caption -->
+        <p class="slide-caption" id="slide-caption"></p>
+
+        <div class="controls">
+          <button id="prev" aria-label="Previous slide">←</button>
+          <output aria-live="polite" aria-atomic="true"></output>
+          <button id="next" aria-label="Next slide">→</button>
+        </div>
+      </section>
+    </main>
+    <footer>© 2026 YaJu Lee. All rights reserved.</footer>
+    <script type="application/json" id="slide-files">
+[
+    "skirttt-01.jpg",
+    "skirttt-02.jpg",
+    "skirt-02.jpg",
+    "skirt-03.jpg",
+    "skirt-04.jpg",
+    "skirt-05.jpg",
+    "skirt-06.jpg",
+    "skirt-07.jpg",
+    "skirt-09.jpg",
+    "skirt-12.jpg",
+    "skirt-13.jpg",
+    "skirt-10.jpg",
+    "skirt-11.jpg",
+    "skirt-08.jpg"
+]
+    </script>
+    <script type="application/json" id="titles">
+[
+    "PVC drains in a stud wall, a building section and a municipal sewer network",
+    "PVC polymer chain and pipe extrusion line from mixing to cutting",
+    "Catalogue of PVC couplings, adapters, caps and elbows",
+    "Angled bends, tees, wyes and traps",
+    "Dimensioned drawings of a syringe, clamp, plate, rotating tee and brace",
+    "Five lengths of Schedule 40 pipe",
+    "Axonometric drawing of the skirt frame and three panels",
+    "Axonometric drawing of the skirt on the body",
+    "Rows of syringe plungers and tubing along the frame",
+    "Plan of the panels extending to either side and behind the wearer",
+    "Side elevation showing the arc of the rear panel",
+    "Full-scale skirt spread out on grass with pink tubing visible",
+    "A person wearing the translucent skirt on a lawn",
+    "Close-up of a horizontal syringe at the pivot"
+]
+    </script>
+    <script type="application/json" id="captions">
+[
+    "A drain tucked between wall studs connects to a vertical stack that carries wastewater from several floors to the sewer beneath the street.",
+    "The production line shapes a PVC compound into a continuous tube, calibrates its diameter and cuts it into standard lengths.",
+    "A catalogue of standard fittings shows how a few basic shapes can join pipes, change their diameter or turn a corner.",
+    "The tee offered a starting point for a hinge. Its straight run could serve as an axis, with the branch acting as a lever.",
+    "Two variations on the tee do different jobs. One holds a 20 mL syringe in place while the other rotates around a pipe.",
+    "Five lengths cut from the same pipe form the short connections at the waist and the longer arms of the skirt.",
+    "The frame carries both the moving panels and the syringes that drive them. Flexible tubing connects the two sides of the mechanism.",
+    "Adding the wearer to the drawing shows how the frame sits at the hips and where the hands meet the controls.",
+    "The repeated plungers sit side by side. Each tube carries pressure from one syringe to another.",
+    "Seen from above, the skirt extends in three directions, tracing the space a greeting can occupy.",
+    "The dashed arc marks the path of the rear panel as it pivots away from the body.",
+    "With the skirt spread out on the lawn, the white ribs and pink tubes are visible through the panels.",
+    "At rest, three translucent panels hang from a PVC frame at the waist. The wearer holds the controls at hip height.",
+    "A horizontal plunger pushes against the arm of a panel, turning a short straight stroke into a swing."
+]
+    </script>
+  </body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Retrofitting the Productive City / YaJu Lee</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="../../css/style_process_project/process_gallery.css"
+    />
+    <script defer src="../../javascript/process-gallery.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Main">
+        <a href="../../index.html">HOME</a>
+        <a href="../about.html">ABOUT</a>
+        <a href="../work.html">WORKS</a>
+        <a href="../process.html" aria-current="true">PROCESS</a>
+        <a href="../lines_and_lens.html">LINES &amp; LENS</a>
+      </nav>
+    </header>
+    <main>
+      <section
+        aria-label="Sunset Park slides"
+        aria-roledescription="carousel"
+        data-folder="../../assets/images/process_images/process_project_images/AppliedDataScience/"
+      >
+        <!-- Project Introduction -->
+        <div class="project-intro">
+          <h1>Retrofitting the Productive City</h1>
+
+          <h2>How Do Industrial Buildings Relate to One Another?</h2>
+
+          <div class="project-info">
+            MIT · Fall 2026 · 11.218 Applied Data Science for Cities
+          </div>
+
+          <p class="project-description">
+            Developed as part of my ongoing thesis research, this project
+            applies spatial data analysis and statistical modeling in R to
+            investigate the changing industrial landscape of Sunset Park,
+            Brooklyn. By integrating land use data and business records, I used
+            spatial sampling and K-means clustering to identify recurring
+            patterns of industrial and commercial activity. The findings provide
+            a basis for site selection and the development of spatial strategies
+            for industrial–commercial coexistence.
+          </p>
+        </div>
+        <div class="stage"></div>
+
+        <!-- Slide Caption -->
+        <p class="slide-caption" id="slide-caption"></p>
+
+        <div class="controls">
+          <button id="prev" aria-label="Previous slide">←</button>
+          <output aria-live="polite" aria-atomic="true"></output>
+          <button id="next" aria-label="Next slide">→</button>
+        </div>
+      </section>
+    </main>
+    <footer>© 2026 YaJu Lee. All rights reserved.</footer>
+    <!-- File 01.png corresponds to the first title, 02.png to the second, etc. -->
+    <script type="application/json" id="titles">
+      [
+        "What keeps a city running? Why location matters for making, moving and maintaining",
+        "Sunset Park in New York City’s industrial geography",
+        "Industry’s share fell as the business mix shifted",
+        "Retrofitting the productive city",
+        "Industrial building typologies in Sunset Park",
+        "How do industrial buildings relate to one another?",
+        "Data sources and processing 01",
+        "Tax block screening in Sunset Park",
+        "Why use a cross-street sampling window?",
+        "Building the sampling windows in R",
+        "Data sources and processing 02",
+        "From sampling windows to six features",
+        "Choosing k for K-means",
+        "What distinguishes the four clusters?",
+        "Where the four clusters appear in Sunset Park",
+        "A closer look at the high-storage windows",
+        "W132 · Wholesale on both sides of the street",
+        "W163 · Wholesale and a gallery on the same block",
+        "From street-segment types to thesis sites"
+      ]
+    </script>
+
+    <!-- Slide Captions -->
+    <script type="application/json" id="captions">
+      [
+        "Cities depend on nearby businesses to manufacture goods, distribute supplies, and maintain essential equipment. This research builds on my thesis investigation into the spatial conditions that sustain these activities in Sunset Park.",
+
+        "Sunset Park lies within the Southwest Brooklyn Industrial Business Zone (IBZ). New York City has supported industrial retention through relocation tax credits and a commitment to oppose residential rezonings within IBZs.",
+
+        "Between 2009 and 2026, the industrial share of classified business records in Sunset Park’s manufacturing districts declined from 54% to 33%, reflecting a shift toward a more diverse business mix.",
+
+        "Despite existing industrial policies, industrial businesses continue to face competition for space. My thesis investigates how industrial, commercial, and cultural activities might support one another through the spatial organization of buildings and streets.",
+
+        "An initial typological study examines how building floorplates, lot configurations, and loading arrangements accommodate different forms of industrial activity.",
+
+        "Moving beyond individual building types, I examined how industrial and non-industrial uses coexist across blocks and streets using business records and building floor-area data.",
+
+        "Four spatial datasets established the analytical framework: NYC zoning districts, a defined Sunset Park study boundary, tax block polygons, and borough boundaries.",
+
+        "An 800-foot buffer identified potential neighboring blocks beyond the manufacturing districts. Blocks intersecting the manufacturing districts served as starting points for constructing cross-street sampling windows.",
+
+        "Each sampling window combines half of a starting block with the street-facing quarter of the opposite block, capturing both face-to-face relationships across streets and back-to-back relationships within blocks.",
+
+        "Using R, I screened blocks by geometry, proximity, and street alignment. Automated matches required a maximum separation of 120 feet and sufficient frontage overlap, producing 194 sampling windows.",
+
+        "The analysis integrates 2026 MapPLUTO floor-area data with Data Axle business records to examine the relationship between business composition and the physical allocation of building space.",
+
+        "Each sampling window was represented by six features: four sectoral shares of classified business records, alongside factory and storage shares of total building floor area.",
+
+        "I standardized the six features and tested multiple K-means clustering configurations. The highest average silhouette score of approximately 0.28 occurred at four clusters, suggesting four broad profiles with some overlap.",
+
+        "Cluster centers reveal distinct patterns across 136 sampling windows. Health and social assistance characterize Cluster 1, while storage stands out in Cluster 2, accounting for approximately 40% of building floor area on average.",
+
+        "Mapping the four clusters reveals how business composition and floor-area use vary across Sunset Park. These spatial patterns provide a framework for selecting and comparing potential thesis sites.",
+
+        "Among the twelve sampling windows in the high-storage cluster, W132 and W163 were selected for closer examination of how storage and neighboring activities are spatially organized.",
+
+        "In W132, wholesale businesses occupy both sides of the street. The building sections suggest opportunities to investigate how goods move between storage areas and the curb while maintaining customer access.",
+
+        "In W163, a property with a high recorded storage share now accommodates a gallery and event space. Its proximity to wholesale and distribution businesses raises questions about shared infrastructure, logistics, and industrial-cultural coexistence.",
+
+        "The four street-segment profiles establish a framework for further site investigation. The next phase of my thesis will compare spatial conditions across these profiles to identify opportunities for mutually supportive relationships between industrial businesses and their neighbors."
+      ]
+    </script>
+  </body>
+</html>

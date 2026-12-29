@@ -4,6 +4,11 @@
   --main-max-width: 1200px;
 }
 
+
+html {
+  scrollbar-gutter: stable;
+}
+
 html, body {
   background: var(--background, #f7f8fa);
   font-family: 'Roboto', Arial, 'Helvetica Neue', Helvetica, sans-serif;

@@ -12,7 +12,7 @@ html, body {
 }
 
 html {
-  overflow-y: scroll;
+  scrollbar-gutter: stable;
 }
 
 .page-wrapper,
@@ -312,5 +312,11 @@ html {
     min-height: 20vh;
     width: 99vw;
     max-width: 100vw;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 1024px) {
+  .header-nav {
+    gap: 60px;
   }
 }
